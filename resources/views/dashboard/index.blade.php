@@ -12,23 +12,23 @@
 <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-label">Articles publiés</div>
-                    <div class="stat-value">26</div>
-                    <div class="stat-change up">↑ Sur 50 total</div>
+                    <div class="stat-value">{{ $totalPosts }}</div>
+                    <div class="stat-change up">↑ Sur {{ $totalPosts }} total</div>
                 </div>
                 <div class="stat-card green">
                     <div class="stat-label">Commentaires</div>
-                    <div class="stat-value">250</div>
-                    <div class="stat-change">5 par article en moyenne</div>
+                    <div class="stat-value">{{ $totalComments }}</div>
+                    <div class="stat-change">{{ round($totalComments / max($totalPosts, 1)) }} par article en moyenne</div>
                 </div>
                 <div class="stat-card orange">
                     <div class="stat-label">Utilisateurs</div>
-                    <div class="stat-value">305</div>
-                    <div class="stat-change up">↑ +12 ce mois</div>
+                    <div class="stat-value">{{ $totalUsers }}</div>
+                    <div class="stat-change up">↑ +{{ $totalUsers }} ce mois</div>
                 </div>
                 <div class="stat-card yellow">
                     <div class="stat-label">Catégories</div>
-                    <div class="stat-value">5</div>
-                    <div class="stat-change">10 articles / catégorie</div>
+                    <div class="stat-value">{{ $totalCategories }}</div>
+                    <div class="stat-change">{{ round($totalPosts / max($totalCategories, 1)) }} articles / catégorie</div>
                 </div>
             </div>
 
@@ -48,36 +48,20 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @foreach($recentPosts as $post)
                             <tr>
-                                <td class="truncate">Excepturi eligendi aliquid iste laboriosam</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">15 jul. 2015</td>
+                                <td class="truncate">{{ $post->title }}</td>
+                                <td class="text-muted">{{ $post->category->name ?? 'Non catégorisé' }}</td>
+                                <td>
+                                    @if($post->status == 'published')
+                                        <span class="badge badge-published">Publié</span>
+                                    @else
+                                        <span class="badge badge-draft">Brouillon</span>
+                                    @endif
+                                </td>
+                                <td class="text-muted">{{ $post->created_at->format('d M Y') }}</td>
                             </tr>
-                            <tr>
-                                <td class="truncate">Aut repellat ut qui et</td>
-                                <td class="text-muted">Aperiam</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">8 oct. 2019</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Dignissimos et eaque aut sed fugiat et</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">23 sep. 1988</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Aut eveniet libero autem voluptatum eos</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-draft">Brouillon</span></td>
-                                <td class="text-muted">—</td>
-                            </tr>
-                            <tr>
-                                <td class="truncate">Veritatis ut corrupti minus harum</td>
-                                <td class="text-muted">Optio</td>
-                                <td><span class="badge badge-published">Publié</span></td>
-                                <td class="text-muted">6 fév. 1984</td>
-                            </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

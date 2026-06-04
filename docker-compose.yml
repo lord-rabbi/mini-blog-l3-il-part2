@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: mini-blog-app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_DATABASE=mini_blog
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.11
+    container_name: mini-blog-db
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=mini_blog
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:

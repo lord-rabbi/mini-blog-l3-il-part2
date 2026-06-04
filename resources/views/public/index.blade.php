@@ -17,15 +17,15 @@
                 sur des sujets qui comptent vraiment.</p>
             <div class="hero-stats">
                 <div>
-                    <div class="stat-num">50</div>
+                    <div class="stat-num">{{ $totalPosts ?? 0 }}</div>
                     <div class="stat-label">Articles publiés</div>
                 </div>
                 <div>
-                    <div class="stat-num">5</div>
+                    <div class="stat-num">{{ $totalCategories ?? 0 }}</div>
                     <div class="stat-label">Catégories</div>
                 </div>
                 <div>
-                    <div class="stat-num">250</div>
+                    <div class="stat-num">{{ $totalComments ?? 0 }}</div>
                     <div class="stat-label">Commentaires</div>
                 </div>
             </div>
@@ -56,12 +56,10 @@
             <a href="{{ route('categories.index') }}" class="section-link">Voir toutes →</a>
         </div>
         <div class="categories-row">
-            <a href="#" class="cat-pill active">Tout</a>
-            <a href="#" class="cat-pill">Vitae</a>
-            <a href="#" class="cat-pill">Dignissimos</a>
-            <a href="#" class="cat-pill">Optio</a>
-            <a href="#" class="cat-pill">Aperiam</a>
-            <a href="#" class="cat-pill">Tenetur</a>
+            <a href="{{ route('categories.index') }}" class="cat-pill active">Tout</a>
+            @foreach($categories as $category)
+                <a href="#" class="cat-pill">{{ $category->name }}</a>
+            @endforeach
         </div>
     </section>
 
@@ -71,39 +69,18 @@
             <a href="{{ route('articles.index') }}" class="section-link">Voir tout →</a>
         </div>
         <div class="articles-grid">
-            <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}" class="article-card featured">
-                <div class="article-cat">Vitae &bull; À la une</div>
-                <h2 class="article-title">Excepturi eligendi aliquid iste laboriosam et soluta cum</h2>
-                <p class="article-excerpt">Recusandae non totam rerum vero at. Vel ut soluta ipsum nihil aut natus
-                    suscipit explicabo. Non pariatur accusantium possimus molestiae et numquam est aperiam. Excepturi
-                    consequuntur et voluptatem adipisci doloribus et. Tenetur eligendi earum qui sunt qui. Facilis unde
-                    iure perferendis commodi corrupti blanditiis earum.</p>
-                <div class="article-meta">
-                    <span>Jacklyn Lueilwitz</span>
-                    <span>15 juillet 2015</span>
-                    <span>5 commentaires</span>
-                </div>
-            </a>
-            <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}" class="article-card">
-                <div class="article-cat">Aperiam</div>
-                <h3 class="article-title">Aut repellat ut qui et</h3>
-                <p class="article-excerpt">Pariatur nobis dicta esse cum. Magni nesciunt facere exercitationem. Dolorum
-                    est facilis quia voluptatum architecto in quibusdam ex unde enim.</p>
-                <div class="article-meta">
-                    <span>Dr. Travon Kirlin</span>
-                    <span>8 oct. 2019</span>
-                </div>
-            </a>
-            <a href="{{ route('articles.show', 'excepturi-eligendi-aliquid-iste-laboriosam') }}" class="article-card">
-                <div class="article-cat">Optio</div>
-                <h3 class="article-title">Dignissimos et eaque aut sed fugiat et</h3>
-                <p class="article-excerpt">Voluptas quod nihil voluptatum animi voluptates mollitia sed. Perspiciatis
-                    blanditiis libero earum quod eos omnis. Placeat nesciunt ut ut eos.</p>
-                <div class="article-meta">
-                    <span>Dr. Jenifer Sipes</span>
-                    <span>23 sept. 1988</span>
-                </div>
-            </a>
+            @foreach($featuredPosts as $index => $post)
+                <a href="{{ route('articles.show', $post->slug) }}" class="article-card {{ $index == 0 ? 'featured' : '' }}">
+                    <div class="article-cat">{{ $post->category->name ?? 'Non catégorisé' }}</div>
+                    <h3 class="article-title">{{ $post->title }}</h3>
+                    <p class="article-excerpt">{{ Str::limit($post->content, 100) }}</p>
+                    <div class="article-meta">
+                        <span>{{ $post->user->name ?? 'Auteur inconnu' }}</span>
+                        <span>{{ $post->created_at->format('d M Y') }}</span>
+                        <span>{{ $post->comments->count() }} commentaires</span>
+                    </div>
+                </a>
+            @endforeach
         </div>
     </section>
 

@@ -17,11 +17,9 @@
                 <input type="search" class="search-input" placeholder="Rechercher un article...">
                 <select class="filter">
                     <option>Toutes les catégories</option>
-                    <option>Vitae</option>
-                    <option>Dignissimos</option>
-                    <option>Optio</option>
-                    <option>Aperiam</option>
-                    <option>Tenetur</option>
+                    @foreach($categories ?? [] as $category)
+                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                    @endforeach
                 </select>
                 <select class="filter">
                     <option>Tous les statuts</option>
@@ -44,110 +42,28 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @foreach($articles as $index => $article)
                         <tr>
-                            <td class="text-muted">1</td>
-                            <td class="truncate">Sed molestiae omnis ratione ea enim ea</td>
-                            <td class="text-muted">Vitae</td>
-                            <td class="text-muted">Annetta Runolfsson</td>
-                            <td><span class="badge badge-published">Publié</span></td>
-                            <td class="text-muted">21 jan. 2012</td>
+                            <td class="text-muted">{{ $index + 1 }}</td>
+                            <td class="truncate">{{ $article->title }}</td>
+                            <td class="text-muted">{{ $article->category->name ?? 'Non catégorisé' }}</td>
+                            <td class="text-muted">{{ $article->user->name ?? 'Auteur inconnu' }}</td>
                             <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
+                                @if($article->status == 'published')
+                                    <span class="badge badge-published">Publié</span>
+                                @else
+                                    <span class="badge badge-draft">Brouillon</span>
+                                @endif
+                            </td>
+                            <td class="text-muted">{{ $article->created_at->format('d M Y') }}</td>
+                            <td>
+                                <div class="actions">
+                                    <button class="btn btn-edit" onclick="openEdit()">Éditer</button>
+                                    <button class="btn btn-danger">Suppr.</button>
+                                </div>
                             </td>
                         </tr>
-                        <tr>
-                            <td class="text-muted">2</td>
-                            <td class="truncate">Sit ad perferendis possimus ut</td>
-                            <td class="text-muted">Vitae</td>
-                            <td class="text-muted">Janet Davis</td>
-                            <td><span class="badge badge-published">Publié</span></td>
-                            <td class="text-muted">20 nov. 1996</td>
-                            <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted">3</td>
-                            <td class="truncate">Veniam maxime autem enim</td>
-                            <td class="text-muted">Vitae</td>
-                            <td class="text-muted">Madalyn Lowe</td>
-                            <td><span class="badge badge-published">Publié</span></td>
-                            <td class="text-muted">1 oct. 1990</td>
-                            <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted">4</td>
-                            <td class="truncate">Tempora aut et incidunt ad ipsa</td>
-                            <td class="text-muted">Vitae</td>
-                            <td class="text-muted">Alena Heathcote</td>
-                            <td><span class="badge badge-draft">Brouillon</span></td>
-                            <td class="text-muted">—</td>
-                            <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted">5</td>
-                            <td class="truncate">Cumque itaque dolorum non est praesentium</td>
-                            <td class="text-muted">Vitae</td>
-                            <td class="text-muted">Brennan Purdy II</td>
-                            <td><span class="badge badge-draft">Brouillon</span></td>
-                            <td class="text-muted">—</td>
-                            <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted">27</td>
-                            <td class="truncate">Excepturi eligendi aliquid iste laboriosam et soluta cum</td>
-                            <td class="text-muted">Optio</td>
-                            <td class="text-muted">Jacklyn Lueilwitz</td>
-                            <td><span class="badge badge-published">Publié</span></td>
-                            <td class="text-muted">15 jul. 2015</td>
-                            <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted">31</td>
-                            <td class="truncate">Aut repellat ut qui et</td>
-                            <td class="text-muted">Aperiam</td>
-                            <td class="text-muted">Dr. Travon Kirlin</td>
-                            <td><span class="badge badge-published">Publié</span></td>
-                            <td class="text-muted">8 oct. 2019</td>
-                            <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted">50</td>
-                            <td class="truncate">Sed laudantium facilis dolore non sunt</td>
-                            <td class="text-muted">Tenetur</td>
-                            <td class="text-muted">Esteban Murphy</td>
-                            <td><span class="badge badge-published">Publié</span></td>
-                            <td class="text-muted">4 nov. 1980</td>
-                            <td>
-                                <div class="actions"><button class="btn btn-edit"
-                                        onclick="openEdit()">Éditer</button><button
-                                        class="btn btn-danger">Suppr.</button></div>
-                            </td>
-                        </tr>
+                        @endforeach
                     </tbody>
                 </table>
                 <div class="pagination">
@@ -185,21 +101,18 @@
                         <label class="form-label">Catégorie <span class="required">*</span></label>
                         <select class="form-control" name="category_id" required>
                             <option value="">— Choisir —</option>
-                            <option value="1">Vitae</option>
-                            <option value="2">Dignissimos</option>
-                            <option value="3">Optio</option>
-                            <option value="4">Aperiam</option>
-                            <option value="5">Tenetur</option>
+                            @foreach($categories ?? [] as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Auteur <span class="required">*</span></label>
                         <select class="form-control" name="user_id" required>
                             <option value="">— Choisir —</option>
-                            <option value="6">Annetta Runolfsson</option>
-                            <option value="132">Jacklyn Lueilwitz</option>
-                            <option value="186">Dr. Travon Kirlin</option>
-                            <option value="246">Mrs. Tia Lemke</option>
+                            @foreach($users ?? [] as $user)
+                            <option value="{{ $user->id }}">{{ $user->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
